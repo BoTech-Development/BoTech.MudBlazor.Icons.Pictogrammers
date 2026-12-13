@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="BoTech.MudBlazor.Icons.Pictogrammers/BoTech.MudBlazor.Icons.Pictogrammers.csproj" />
+  <Project Path="SourceGenerator/SourceGenerator.csproj" />
 </Solution>
