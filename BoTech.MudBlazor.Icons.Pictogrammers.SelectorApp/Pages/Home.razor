@@ -1,0 +1,111 @@
+@page "/"
+@using System.Reflection
+@using BoTech.MudBlazor.Icons.Pictogrammers.SelectorApp.Components
+@using global::MudBlazor
+
+<PageTitle>BoTech.MudBlazor.Icons.Selector</PageTitle>
+
+<MudStack>
+    <MudStack Row="true">
+        <MudImage Src="https://assets.botech.dev/Logos/BoTechLogoCompleteWithSlogan.png"
+                  Width="360"/>
+        <MudButton Variant="Variant.Text"
+                   Color="Color.Primary"
+                   Href="https://aka.botech.dev/bot.mbip.install">
+            Installation
+        </MudButton>
+        <MudButton Variant="Variant.Text" 
+                   Color="Color.Primary"
+                   Href="https://aka.botech.dev/bot.mbip.about">
+            About
+        </MudButton>
+        <MudButton Variant="Variant.Text"
+                   Color="Color.Primary"
+                   Href="https://aka.botech.dev/bot.mbip.gitrepo">
+            GitHub-Repo
+        </MudButton>
+        <MudText Inline="true">
+            Selector for BoTech.MudBlazor.Icons.Pictogrammers package.
+        </MudText>
+    </MudStack>
+    <MudAlert Severity="Severity.Info">
+        Use this page to search through all available Icons in the BoTech.MudBlazor.Icons.Pictogrammers package. You can also can copy a template code for each icon.
+    </MudAlert>
+    <MudStack Row="true">
+        <MudStack>
+            <MudTextField Immediate="true" 
+                          DebounceInterval="1000" 
+                          @bind-Value="SearchText"
+                          Variant="Variant.Outlined" 
+                          Placeholder="Search icons..." 
+                          Adornment="Adornment.Start" 
+                          AdornmentIcon="@Icons.Material.Filled.Search" />
+
+            <MudGrid>
+                @foreach (var icon in VisibleIcons)
+                {
+                    <MudItem xs="12" sm="6" md="2">
+                        <MudButton OnClick="@(() => OnIconClick(icon))">
+                            <MudStack Row="false">
+                                <MudIcon Icon="@icon.Value" />
+                                <MudText Typo="Typo.caption">
+                                    @icon.Key
+                                </MudText>
+                            </MudStack>
+                        </MudButton>
+                    </MudItem>
+                }
+            </MudGrid>
+            <MudPagination ShowFirstButton="true"
+                           ShowLastButton="true" 
+                           Count="@_pageCount" 
+                           @bind-Selected="CurrentPage"/>
+        </MudStack>
+        <MudStack>
+            <MudText>
+                @SelectedIcon.IconName
+            </MudText>
+            <MudText>
+                Preview:
+            </MudText>
+            <MudPaper Class="pa-16">
+                <MudIcon Icon="@SelectedIcon.IconPath" 
+                         Size="@SelectedIcon.SelectedPreviewIconSize"
+                         Color="@SelectedIcon.SelectedPreviewIconColor"/>
+            </MudPaper>
+            <MudSelect T="Color"
+                       Label="Color" 
+                       Variant="Variant.Outlined"
+                       @bind-Value="SelectedIcon.SelectedPreviewIconColor">
+                <ColorSelect Color="Color.Dark" />
+                <ColorSelect Color="Color.Default" />
+                <ColorSelect Color="Color.Primary" />
+                <ColorSelect Color="Color.Secondary" />
+                <ColorSelect Color="Color.Tertiary" />
+                <ColorSelect Color="Color.Info" />
+                <ColorSelect Color="Color.Success" />
+                <ColorSelect Color="Color.Warning" />
+                <ColorSelect Color="Color.Error" />
+            </MudSelect>
+            <MudSelect T="Size" 
+                       Label="Size"
+                       Variant="Variant.Outlined"
+                       @bind-Value="SelectedIcon.SelectedPreviewIconSize">
+                <MudSelectItem Value="Size.Small">Small</MudSelectItem>
+                <MudSelectItem Value="Size.Medium">Medium</MudSelectItem>
+                <MudSelectItem Value="Size.Large">Large</MudSelectItem>
+            </MudSelect>
+            <MudPaper Class="mud-iconcode pa-2"
+                      Elevation="0">
+                <MudStack Row="true">
+                    <MudText>
+                        @SelectedIcon.CodeTemplate
+                    </MudText>
+                    <MudIconButton OnClick="CopyTextToClipboard" 
+                                   Icon="@Icons.Material.Filled.ContentCopy" 
+                                   Size="Size.Small"/>
+                </MudStack>
+            </MudPaper>
+        </MudStack>
+    </MudStack>
+</MudStack>
